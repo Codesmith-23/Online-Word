@@ -1,30 +1,27 @@
-import React from 'react'
-import Header from "./Components/Header"
-import Body from "./Components/Body"
-import Footer from "./Components/Footer"
+import React, { useEffect, useState } from 'react'
+import EditorPanel from './Components/EditorPanel'
+import Navbar from './components/Navbar'
 
-function App() {
+export default function App() {
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem('we_dark')
+    if (saved) return JSON.parse(saved)
+    // default: match system
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+  })
+
+  useEffect(() => {
+    localStorage.setItem('we_dark', JSON.stringify(dark))
+    if (dark) document.documentElement.classList.add('dark')
+    else document.documentElement.classList.remove('dark')
+  }, [dark])
+
   return (
-    
-    <div className='h-screen w-full flex flex-col bg-blue-900 text-white'>
-
-    {/* Header */}
-      <div className='w-full bg-blue-950 rounded-lg'>
-        <Header />
-      </div>
-      
-      {/* body  */}
-      <div className='w-full h-5/6  bg-blue-900'>
-        <Body />
-      </div>
-      
-      {/* Footer  */}
-      <div className='w-full bg-blue-900  '>
-        <Footer />
-      </div>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors">
+      <Navbar dark={dark} setDark={setDark} />
+      <main className="p-4 max-w-5xl mx-auto">
+        <EditorPanel />
+      </main>
     </div>
-    
   )
 }
-
-export default App

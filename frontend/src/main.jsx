@@ -1,10 +1,10 @@
-import { StrictMode } from 'react'
+import React from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import App from './App'
+import './styles/index.css'
+import registerServiceWorker from './serviceWorkerRegistration'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+createRoot(document.getElementById('root')).render(<App />)
+
+// register service worker for PWA/offline
+registerServiceWorker()
