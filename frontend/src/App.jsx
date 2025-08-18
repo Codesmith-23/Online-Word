@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import EditorPanel from './Components/EditorPanel'
-import Navbar from './components/Navbar'
+import Navbar from './Components/Navbar'
 
 export default function App() {
   const [dark, setDark] = useState(() => {
